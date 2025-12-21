@@ -16,4 +16,23 @@ class ItemController extends BaseController
             'items' => $items
         ]);
     }
+
+    public function create() 
+    {
+        return view('items/create');
+    }
+
+    public function store()
+    {
+        $itemModel = new ItemModel();
+
+        $data = $this->request->getPost([
+            'title',
+            'description',
+        ]);
+
+        $itemModel->insert($data);
+
+        return redirect()->to('/items');
+    }
 }

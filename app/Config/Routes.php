@@ -7,3 +7,5 @@ use CodeIgniter\Router\RouteCollection;
  */
 $routes->get('/', 'Home::index');
 $routes->get('/items', 'ItemController::index');
+$routes->get('items/create', 'ItemController::create');
+$routes->post('items/store', 'ItemController::store');
