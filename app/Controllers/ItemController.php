@@ -17,7 +17,7 @@ class ItemController extends BaseController
         ]);
     }
 
-    public function create() 
+    public function create()
     {
         return view('items/create');
     }
@@ -31,9 +31,11 @@ class ItemController extends BaseController
             'description',
         ]);
 
-        $itemModel->insert($data);
-
-        return redirect()->to('/items');
+        if ($itemModel->insert($data)) {
+            return redirect()->to("/items")->with("success", "Item Başarıyla Eklendi!");
+        } else {
+            return redirect()->back()->with("error", "Item Eklenirken Hata Oluştu.");
+        }
     }
 
     public function edit($id)
@@ -41,7 +43,7 @@ class ItemController extends BaseController
         $itemModel = new ItemModel();
         $item = $itemModel->find($id);
 
-        if(!$item){
+        if (!$item) {
             throw new \CodeIgniter\Exceptions\PageNotFoundException('Item Bulunamadı');
         }
 
@@ -59,17 +61,21 @@ class ItemController extends BaseController
             'description',
         ]);
 
-        $itemModel->update($id,$data);
-
-        return redirect()->to('/items');
+        if ($itemModel->update($id, $data)) {
+            return redirect()->to("/items")->with("success", "Item Başarıyla Güncellendi!");
+        } else {
+            return redirect()->back()->with("error", "Item Güncellenirken Hata Oluştu.");
+        }
     }
 
     public function delete($id)
     {
         $itemModel = new ItemModel();
 
-        $itemModel->delete($id);
-
-        return redirect()->to('/items')->with('success', 'Item silindi');
+        if ($itemModel->delete($id)) {
+            return redirect()->to("/items")->with("success", "Item Başarıyla Silindi!");
+        } else {
+            return redirect()->back()->with("error", "Item Silinirken Hata Oluştu.");
+        }
     }
 }
