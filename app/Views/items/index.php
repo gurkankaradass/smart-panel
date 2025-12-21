@@ -17,6 +17,7 @@
                         <strong><?= esc($item['title'])?></strong>
                         <small><?= esc($item['description'])?></small>
                     </li>
+                    <a href="/items/edit/<?= $item['id'] ?>">Düzenle</a>
                     <?php endforeach; ?>
             </ul>
             <?php endif; ?>

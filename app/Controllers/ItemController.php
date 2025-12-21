@@ -35,4 +35,33 @@ class ItemController extends BaseController
 
         return redirect()->to('/items');
     }
+
+    public function edit($id)
+    {
+        $itemModel = new ItemModel();
+        $item = $itemModel->find($id);
+
+        if(!$item){
+            throw new \CodeIgniter\Exceptions\PageNotFoundException('Item Bulunamadı');
+        }
+
+        return view('items/edit', [
+            'item' => $item
+        ]);
+    }
+
+    public function update($id)
+    {
+        $itemModel = new ItemModel();
+
+        $data = $this->request->getPost([
+            'title',
+            'description',
+        ]);
+
+        $itemModel->update($id,$data);
+
+        return redirect()->to('/items');
+    }
+
 }
