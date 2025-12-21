@@ -1,30 +1,42 @@
 <!DOCTYPE html>
 <html lang="tr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Items</title>
 </head>
+
 <body>
-    <h1>Item Listesi</h1>
+    <?= $this->extend('/layouts/admin') ?>
+    <?= $this->section('content') ?>
 
-    <?php if(empty($items)) : ?>
+    <h1 class="text-2xl font-bold mb-4">Item Listesi</h1>
+
+    <?php if (empty($items)) : ?>
         <p>Henüz kayıt yok.</p>
-        <?php else: ?>
-            <ul>
-                <?php foreach ($items as $item): ?>
-                    <li>
-                        <strong><?= esc($item['title'])?></strong>
-                        <small><?= esc($item['description'])?></small>
-                    </li>
-                    
-                    <a href="/items/edit/<?= $item['id'] ?>">Düzenle</a>
+    <?php else: ?>
+        <ul class="space-y-2">
+            <?php foreach ($items as $item): ?>
+                <li class="bg-white p-4 rounded shadow flex justify-between items-center">
+                    <div>
+                        <strong><?= esc($item['title']) ?></strong>
+                        <div class="text-sm text-gray-500">
+                            <small><?= esc($item['description']) ?></small>
+                        </div>
+                    </div>
+                    <div class="space-x-2">
+                        <a href="/items/edit/<?= $item['id'] ?>" class="text-blue-600 hover:underline">Düzenle</a>
 
-                    <form action="/items/delete/<?= $item['id'] ?>" method="post" style="display: inline">
-                        <button type="submit" onclick='return confirm("Silmek istediğinize emin misiniz?")'>Sil</button>
-                    </form>
-                    <?php endforeach; ?>
-            </ul>
-            <?php endif; ?>
+                        <form action="/items/delete/<?= $item['id'] ?>" method="post" class="inline">
+                            <button type="submit" onclick='return confirm("Silmek istediğinize emin misiniz?")' class="text-red-600 hover:underline">Sil</button>
+                        </form>
+                    </div>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif; ?>
+    <?= $this->endSection() ?>
 </body>
+
 </html>
