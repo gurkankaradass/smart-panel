@@ -13,3 +13,5 @@ $routes->post('items/store', 'ItemController::store');
 
 $routes->get('items/edit/(:num)', 'ItemController::edit/$1');
 $routes->post('items/update/(:num)', 'ItemController::update/$1');
+
+$routes->post('items/delete/(:num)', 'ItemController::delete/$1');

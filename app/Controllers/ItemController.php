@@ -64,4 +64,12 @@ class ItemController extends BaseController
         return redirect()->to('/items');
     }
 
+    public function delete($id)
+    {
+        $itemModel = new ItemModel();
+
+        $itemModel->delete($id);
+
+        return redirect()->to('/items')->with('success', 'Item silindi');
+    }
 }

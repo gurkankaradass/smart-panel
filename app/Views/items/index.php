@@ -17,7 +17,12 @@
                         <strong><?= esc($item['title'])?></strong>
                         <small><?= esc($item['description'])?></small>
                     </li>
+                    
                     <a href="/items/edit/<?= $item['id'] ?>">Düzenle</a>
+
+                    <form action="/items/delete/<?= $item['id'] ?>" method="post" style="display: inline">
+                        <button type="submit" onclick='return confirm("Silmek istediğinize emin misiniz?")'>Sil</button>
+                    </form>
                     <?php endforeach; ?>
             </ul>
             <?php endif; ?>
