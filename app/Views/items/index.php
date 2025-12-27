@@ -16,12 +16,18 @@
     <?php if (empty($items)) : ?>
         <p>Henüz kayıt yok.</p>
     <?php else: ?>
-        <ul class="space-y-2">
+        <ul class="space-y-2"
+            x-data="sortableItems()"
+            @dragover="dragOver($event)"
+            @drop="dropItem">
             <?php foreach ($items as $item): ?>
-                <li class="bg-white p-4 rounded shadow flex justify-between items-center">
+                <li class="bg-white p-4 rounded shadow flex justify-between items-center cursor-move"
+                    draggable="true"
+                    @dragstart="dragStart($event)"
+                    data-id="<?= $item['id'] ?>">
                     <div>
                         <strong><?= esc($item['title']) ?></strong>
-                        <div class="text-sm text-gray-500">
+                        <div class=" text-sm text-gray-500">
                             <small><?= esc($item['description']) ?></small>
                         </div>
                     </div>

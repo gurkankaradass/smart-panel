@@ -78,4 +78,27 @@ class ItemController extends BaseController
             return redirect()->back()->with("error", "Item Silinirken Hata Oluştu.");
         }
     }
+
+    public function reorder()
+    {
+        $positions = $this->request->getJSON(true);
+
+        if (!$positions) {
+            return $this->response->setJSON([
+                'status' => 'error'
+            ]);
+        }
+
+        $model = new ItemModel();
+
+        foreach ($positions as $item) {
+            $model->update($item['id'], [
+                'position' => $item['position']
+            ]);
+        }
+
+        return $this->response->setJSON([
+            'status' => 'success'
+        ]);
+    }
 }
