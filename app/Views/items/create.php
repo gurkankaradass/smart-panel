@@ -23,7 +23,10 @@
             <textarea name="description" class="border rounded p-2 w-full"></textarea>
         </div>
 
-        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Kaydet</button>
+        <div class="flex space-x-2">
+            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Kaydet</button>
+            <a href="/items" class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">Geri Dön</a>
+        </div>
     </form>
 
     <?= $this->endSection() ?>

@@ -22,8 +22,9 @@
             <label class="block text-gray-700">Açıklama</label><br>
             <textarea name="description" class="border rounded p-2 w-full"><?= esc($item['description']) ?></textarea>
         </div>
-        <div>
-            <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded hover:green-700">Güncelle</button>
+        <div class="flex space-x-2">
+            <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Güncelle</button>
+            <a href="/items" class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">Geri Dön</a>
         </div>
     </form>
 

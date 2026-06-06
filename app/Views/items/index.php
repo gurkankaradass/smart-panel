@@ -11,7 +11,10 @@
     <?= $this->extend('/layouts/admin') ?>
     <?= $this->section('content') ?>
 
-    <h1 class="text-2xl font-bold mb-4">Item Listesi</h1>
+    <div class="flex justify-between items-center mb-4">
+        <h1 class="text-2xl font-bold">Item Listesi</h1>
+        <a href="/items/create" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Yeni Ekle</a>
+    </div>
 
     <?php if (empty($items)) : ?>
         <p>Henüz kayıt yok.</p>
